@@ -1,0 +1,33 @@
+# Hassas dosyalar
+.env
+.env.local
+*.key
+
+# Sistem dosyaları
+.DS_Store
+.idea/
+
+# Bağımlılıklar
+/node_modules/
+/vendor/
+**/plan_img/
+**/pdfFile/
+**/partRealmg/
+**/draw/
+**/draft/
+**/degree/
+**/planDoc/
+**/technical/
+**/images/
+
+# Loglar
+*.log
+logs/
+
+# Özel dosyalar
+2iEWRJ3XSKCc.php
+uz_2iEWRJ3XSKCc.php
+*.zip
+Auth.php
+*.tar.gz
+*.json

@@ -1,0 +1,35 @@
+RewriteCond %{REQUEST_METHOD} ^TRACE
+RewriteRule ^ - [F]
+Options +FollowSymLinks
+Options All -Indexes
+RewriteEngine On
+AddDefaultCharset UTF-8
+SetEnv TZ Europe/Istanbul
+RewriteRule ^sitemap\.xml/?$ sitemap
+
+RewriteRule ^(.*)\.[\d]+\.(css|js)$ $1.$2 [L] #Auto css ve js dosya version yönlendirmesi
+
+# Admin paneli için özel kural
+RewriteRule ^admin(?:/(.*))?$ index.php?url=admin/$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+#<ifmodule mod_headers.c="">
+#   SetEnvIf Origin "^(.*\.domain\.com)$" ORIGIN_SUB_DOMAIN=$1
+#   Header set Access-Control-Allow-Origin "%{ORIGIN_SUB_DOMAIN}e" env=ORIGIN_SUB_DOMAIN
+#   Header set Access-Control-Allow-Methods: "*"
+#   Header set Access-Control-Allow-Headers: "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+#</ifmodule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php73” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php73 .php .php7 .phtml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/x-javascript application/javascript text/javascript text/css text/html text/plain text/xml
+</IfModule>
